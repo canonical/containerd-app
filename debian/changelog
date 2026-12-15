@@ -1,3 +1,19 @@
+containerd-app (2.2.1-0ubuntu1~22.04.3) jammy-security; urgency=high
+
+  * SECURITY UPDATE: HTTP/2 double flow-control refund
+    - debian/patches/CVE-2026-78663.patch: refund unread request data
+      only once when a stream closes
+    - CVE-2026-78663
+  * SECURITY UPDATE: Punycode labels decoding to ASCII-only hostnames
+    - debian/patches/CVE-2026-39821.patch: reject ASCII-only decoded labels
+    - CVE-2026-39821
+  * SECURITY UPDATE: malformed gRPC method paths bypass authorization
+    - debian/patches/CVE-2026-33186.patch: reject paths without a leading
+      slash before routing or invoking interceptors
+    - CVE-2026-33186
+
+ -- Alex Smolen <alex.smolen@braintrustdata.com>  Mon, 14 Dec 2026 16:52:00 -0800
+
 containerd-app (2.2.1-0ubuntu1~22.04.2) jammy-security; urgency=high
 
   * SECURITY UPDATE: HTTP/2 SETTINGS frame infinite loop (vendored
